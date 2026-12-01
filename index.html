@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://formsubmit.co https://*.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self' https://formsubmit.co;" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>Héctor Félix — Full Stack Developer</title>
+  <meta name="description" content="Servicios de desarrollo Full Stack a medida: aplicaciones web, APIs escalables, arquitectura cloud y diseño de producto." />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body id="top">
+  <!-- Navbar -->
+  <header class="navbar" id="navbar">
+    <div class="container navbar-inner">
+      <a href="#top" class="brand" aria-label="Inicio">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+            <rect width="28" height="28" rx="8" fill="url(#brandGrad)" />
+            <path d="M9.5 10L6 14L9.5 18M18.5 10L22 14L18.5 18M15.5 8.5L12.5 19.5" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            <defs>
+              <linearGradient id="brandGrad" x1="0" y1="0" x2="28" y2="28" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#6366f1" />
+                <stop offset="1" stop-color="#8b5cf6" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </span>
+        <span class="brand-text">Héctor<span>.dev</span></span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Navegación principal">
+        <a href="#servicios" data-i18n="nav.services">Servicios</a>
+        <a href="#ventajas" data-i18n="nav.why">¿Por qué elegirme?</a>
+        <a href="#proyectos" data-i18n="nav.projects">Proyectos</a>
+        <a href="#testimonios" data-i18n="nav.testimonials">Testimonios</a>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="lang-switch" role="group" aria-label="Selector de idioma">
+          <button type="button" class="lang-btn active" data-lang="es">ES</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+        </div>
+        <a href="#contacto" class="btn btn-primary btn-sm" data-i18n="nav.cta">Hablemos</a>
+        <button type="button" class="hamburger" id="hamburgerBtn" aria-label="Abrir menú" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+      <a href="#servicios" data-i18n="nav.services">Servicios</a>
+      <a href="#ventajas" data-i18n="nav.why">¿Por qué elegirme?</a>
+      <a href="#proyectos" data-i18n="nav.projects">Proyectos</a>
+      <a href="#testimonios" data-i18n="nav.testimonials">Testimonios</a>
+      <a href="#contacto" class="btn btn-primary" data-i18n="nav.cta">Hablemos</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-ambient" aria-hidden="true"></div>
+      <svg class="hero-wire hero-wire-tr" viewBox="0 0 420 420" fill="none" aria-hidden="true">
+        <path d="M40 0C140 160 260 220 420 260" stroke="url(#wire1)" stroke-width="1.2" />
+        <path d="M110 0C200 130 300 180 420 210" stroke="url(#wire1)" stroke-width="1" />
+        <path d="M190 0C260 100 340 140 420 160" stroke="url(#wire1)" stroke-width="0.8" />
+        <defs>
+          <linearGradient id="wire1" x1="40" y1="0" x2="420" y2="260" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#6366f1" stop-opacity="0.35" />
+            <stop offset="1" stop-color="#a855f7" stop-opacity="0.05" />
+          </linearGradient>
+        </defs>
+      </svg>
+      <svg class="hero-wire hero-wire-bl" viewBox="0 0 420 420" fill="none" aria-hidden="true">
+        <path d="M0 160C160 200 280 260 380 420" stroke="url(#wire2)" stroke-width="1.2" />
+        <path d="M0 220C130 250 230 300 310 420" stroke="url(#wire2)" stroke-width="1" />
+        <defs>
+          <linearGradient id="wire2" x1="0" y1="160" x2="380" y2="420" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#6366f1" stop-opacity="0.35" />
+            <stop offset="1" stop-color="#ec4899" stop-opacity="0.05" />
+          </linearGradient>
+        </defs>
+      </svg>
+
+      <div class="container hero-content">
+        <div class="hero-badge">
+          <span class="pulse-dot"></span>
+          <span data-i18n="hero.badge">Disponible para nuevos proyectos</span>
+        </div>
+
+        <h1 class="hero-title" data-i18n="hero.title">
+          Desarrollo Full Stack<br />a Medida
+        </h1>
+
+        <p class="hero-subtitle" data-i18n="hero.subtitle">
+          Transformo ideas complejas en aplicaciones web rápidas, escalables y listas para producción. De la arquitectura backend a una interfaz impecable.
+        </p>
+
+        <div class="hero-cta-group">
+          <a href="#contacto" class="btn btn-primary btn-lg" data-i18n="hero.ctaPrimary">Inicia tu proyecto</a>
+          <a href="#proyectos" class="btn btn-outline btn-lg" data-i18n="hero.ctaSecondary">Ver casos de éxito</a>
+        </div>
+
+        <ul class="hero-checks">
+          <li>
+            <span class="check-icon">✓</span>
+            <span data-i18n="hero.check1">Arquitectura escalable</span>
+          </li>
+          <li>
+            <span class="check-icon">✓</span>
+            <span data-i18n="hero.check2">Entregas ágiles semanales</span>
+          </li>
+          <li>
+            <span class="check-icon">✓</span>
+            <span data-i18n="hero.check3">Código limpio y testeado</span>
+          </li>
+          <li>
+            <span class="check-icon">✓</span>
+            <span data-i18n="hero.check4">Comunicación directa 1:1</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="section" id="servicios">
+      <div class="container">
+        <div class="section-header centered">
+          <h2 class="section-title" data-i18n="services.title">Servicios</h2>
+          <p class="section-subtitle" data-i18n="services.subtitle">
+            Cobertura completa del ciclo de vida de tu producto digital, con foco en rendimiento y experiencia de usuario.
+          </p>
+        </div>
+
+        <!-- Row 1: Frontend & Product Design -->
+        <div class="service-row">
+          <div class="service-text">
+            <span class="eyebrow" data-i18n="services.s1.eyebrow">01 / INTERFAZ &amp; EXPERIENCIA</span>
+            <h3 data-i18n="services.s1.title">Frontend &amp; Diseño de Producto</h3>
+            <p data-i18n="services.s1.desc">
+              Interfaces modernas, responsivas y accesibles que convierten visitantes en usuarios recurrentes. Cada interacción está pensada para sentirse fluida y rápida.
+            </p>
+            <hr class="divider" />
+            <ul class="capability-list">
+              <li data-i18n="services.s1.b1">React, Next.js &amp; TypeScript</li>
+              <li data-i18n="services.s1.b2">Sistemas de Diseño &amp; UI/UX</li>
+              <li data-i18n="services.s1.b3">Optimización Core Web Vitals</li>
+              <li data-i18n="services.s1.b4">Micro-interacciones &amp; Motion</li>
+            </ul>
+          </div>
+
+          <div class="service-visual card-surface">
+            <div class="mockup-mobile-stack">
+              <div class="phone-card phone-back">
+                <div class="phone-bar"></div>
+                <div class="phone-pill">Analytics</div>
+                <div class="phone-chart">
+                  <span style="height: 45%"></span>
+                  <span style="height: 70%"></span>
+                  <span style="height: 55%"></span>
+                  <span style="height: 90%" class="accent"></span>
+                  <span style="height: 75%"></span>
+                </div>
+              </div>
+              <div class="phone-card phone-front">
+                <div class="phone-header">
+                  <span class="dot red"></span>
+                  <span class="dot yellow"></span>
+                  <span class="dot green"></span>
+                </div>
+                <div class="phone-title">Checkout UI</div>
+                <div class="phone-row">
+                  <span>Plan Pro SaaS</span>
+                  <strong>$49/mo</strong>
+                </div>
+                <div class="phone-row muted">
+                  <span>API Rate Limit</span>
+                  <span>100k req</span>
+                </div>
+                <div class="phone-cta" data-i18n="mockup.pay">Confirmar pago →</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Row 2: Backend & Cloud -->
+        <div class="service-row reverse">
+          <div class="service-text">
+            <span class="eyebrow" data-i18n="services.s2.eyebrow">02 / ARQUITECTURA &amp; DATOS</span>
+            <h3 data-i18n="services.s2.title">Backend, APIs &amp; Cloud</h3>
+            <p data-i18n="services.s2.desc">
+              Sistemas robustos preparados para escalar. Diseño bases de datos eficientes, APIs REST/GraphQL seguras, integraciones con terceros y despliegues automatizados.
+            </p>
+            <hr class="divider" />
+            <div class="tech-stack-block">
+              <span class="tech-label" data-i18n="services.s2.stackLabel">Stack principal</span>
+              <div class="tech-brands-grid">
+                <div class="tech-brand-item" title="Salesforce Commerce Cloud B2C">
+                  <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M17.5 19H7a5 5 0 0 1-.5-9.97A6 6 0 0 1 18 7.5a4.5 4.5 0 0 1-.5 8.97V19z" fill="#00A1E0"/></svg>
+                  <span>SFCC B2C</span>
+                </div>
+                <div class="tech-brand-item" title="React">
+                  <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#61DAFB" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="2.2" fill="#61DAFB" stroke="none"/><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/></svg>
+                  <span>React</span>
+                </div>
+                <div class="tech-brand-item" title="Node.js">
+                  <svg viewBox="0 0 24 24" width="24" height="24" fill="none" aria-hidden="true"><path d="M12 2L21 7v10l-9 5-9-5V7l9-5z" stroke="#5FA04E" stroke-width="1.8" fill="rgba(95,160,78,0.12)"/><path d="M9.5 14.5v-5l5 5v-5" stroke="#5FA04E" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span>Node.js</span>
+                </div>
+                <div class="tech-brand-item" title="TypeScript">
+                  <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="3" fill="#3178C6"/><path d="M6.5 11.5h5M9 11.5v7M14 14.2c0-1.1.9-1.7 2.1-1.7 1.1 0 1.8.4 2.2 1l-1 .8c-.3-.4-.7-.6-1.2-.6-.5 0-.8.2-.8.5 0 .4.4.5 1.3.8 1.2.4 1.9.9 1.9 2s-.9 1.8-2.3 1.8c-1.3 0-2.2-.5-2.6-1.3l1.1-.8c.3.5.8.8 1.5.8.6 0 1-.2 1-.6 0-.4-.3-.6-1.2-.9-1.2-.4-2-.9-2-1.8z" stroke="#fff" stroke-width="1.4" stroke-linecap="round" fill="none"/></svg>
+                  <span>TypeScript</span>
+                </div>
+                <div class="tech-brand-item" title="PWA (Progressive Web App)">
+                  <svg viewBox="0 0 24 24" width="24" height="24" fill="none" aria-hidden="true"><path d="M4 17l3.5-10h2.2L12 13.5 14.3 7h2.2L20 17h-2.1l-1.5-4.8L14.1 17h-1.9l-2.3-4.8L8.4 17H4z" fill="#5A0FC8" stroke="#a78bfa" stroke-width="0.6"/></svg>
+                  <span>PWA</span>
+                </div>
+                <div class="tech-brand-item" title="PWA Headless">
+                  <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#818cf8" stroke-width="1.7" aria-hidden="true"><rect x="3" y="4" width="7" height="7" rx="1.5"/><rect x="14" y="13" width="7" height="7" rx="1.5"/><path d="M10 7.5h4a2 2 0 0 1 2 2V13M14 16.5h-4a2 2 0 0 1-2-2V11" stroke-linecap="round"/></svg>
+                  <span>PWA Headless</span>
+                </div>
+                <div class="tech-brand-item" title="PostgreSQL">
+                  <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#336791" stroke-width="1.8" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.66 3.13 3 7 3s7-1.34 7-3V6"/><path d="M5 12v6c0 1.66 3.13 3 7 3s7-1.34 7-3v-6"/></svg>
+                  <span>PostgreSQL</span>
+                </div>
+                <div class="tech-brand-item" title="AWS / Vercel">
+                  <svg viewBox="0 0 24 24" width="24" height="24" fill="none" aria-hidden="true"><path d="M12 4L21 19H3L12 4z" fill="#ffffff"/></svg>
+                  <span>AWS / Vercel</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="service-visual card-surface">
+            <div class="mockup-dashboard">
+              <div class="dash-top">
+                <span class="dash-title">api-gateway-prod</span>
+                <span class="status-badge">● 99.98% Uptime</span>
+              </div>
+              <div class="dash-metrics">
+                <div class="metric-box">
+                  <small>P95 Latency</small>
+                  <strong>42 ms</strong>
+                </div>
+                <div class="metric-box">
+                  <small>Requests / min</small>
+                  <strong>14.8k</strong>
+                </div>
+                <div class="metric-box">
+                  <small>Error Rate</small>
+                  <strong>0.01%</strong>
+                </div>
+              </div>
+              <pre class="code-snippet"><code><span class="c-purple">POST</span> /v1/stripe <span class="c-green">200 OK</span>
+<span class="c-muted">→ Verified in 2ms</span>
+<span class="c-muted">→ Job: sync_billing</span></code></pre>
+            </div>
+          </div>
+        </div>
+
+        <!-- Row 3: Testing, Performance & Support -->
+        <div class="service-row">
+          <div class="service-text">
+            <span class="eyebrow" data-i18n="services.s3.eyebrow">03 / CALIDAD &amp; EVOLUCIÓN</span>
+            <h3 data-i18n="services.s3.title">Testing, QA &amp; Soporte Continuo</h3>
+            <p data-i18n="services.s3.desc">
+              No entrego código frágil. Cada funcionalidad clave cuenta con pruebas automatizadas, monitoreo de errores y mantenimiento evolutivo para que tu negocio no se detenga.
+            </p>
+            <div class="kpi-row">
+              <div class="kpi-item">
+                <strong>40+</strong>
+                <span data-i18n="services.s3.kpi1">Proyectos lanzados</span>
+              </div>
+              <div class="kpi-item">
+                <strong>99/100</strong>
+                <span data-i18n="services.s3.kpi2">Lighthouse Score promedio</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="service-visual card-surface">
+            <div class="compare-widget" id="compareWidget">
+              <div class="compare-layer compare-before">
+                <span class="compare-tag" data-i18n="mockup.before">Antes: Sin optimizar</span>
+                <pre class="code-snippet"><code>// Bundle: 1.8 MB | LCP: 4.2s
+fetch('/api/users').then(
+  r =&gt; renderAll(r.json())
+);</code></pre>
+              </div>
+              <div class="compare-layer compare-after" id="compareAfter">
+                <span class="compare-tag accent align-right" data-i18n="mockup.after">Después: Optimizado</span>
+                <pre class="code-snippet"><code>// Bundle: 140 KB | LCP: 0.9s
+const { data } = await api.list({
+  limit: 25, cache: 'swr'
+});</code></pre>
+              </div>
+              <input type="range" min="15" max="85" value="50" class="compare-range" id="compareRange" aria-label="Comparar código antes y después" />
+              <div class="compare-divider" id="compareDivider" aria-hidden="true"></div>
+              <div class="compare-handle" id="compareHandle" aria-hidden="true">↔</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why Work With Me (2x2 Grid with floating icon tiles) -->
+    <section class="section bg-secondary" id="ventajas">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title" data-i18n="why.title">¿Por qué trabajar conmigo?</h2>
+          <p class="section-subtitle" data-i18n="why.subtitle">
+            La agilidad de un desarrollador senior independiente con los estándares de ingeniería de un equipo de producto.
+          </p>
+        </div>
+
+        <div class="why-grid">
+          <article class="why-card">
+            <div class="floating-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
+              </svg>
+            </div>
+            <div class="why-card-head">
+              <h3 data-i18n="why.c1.title">Desarrollo Rápido</h3>
+              <span class="arrow-circle" aria-hidden="true">→</span>
+            </div>
+            <p data-i18n="why.c1.desc">
+              Prototipos funcionales en días y MVPs listos para validar con usuarios reales en cuestión de semanas, sin burocracia.
+            </p>
+          </article>
+
+          <article class="why-card">
+            <div class="floating-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                <circle cx="9" cy="7" r="4" />
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+              </svg>
+            </div>
+            <div class="why-card-head">
+              <h3 data-i18n="why.c2.title">Relaciones a Largo Plazo</h3>
+              <span class="arrow-circle" aria-hidden="true">→</span>
+            </div>
+            <p data-i18n="why.c2.desc">
+              Me involucro como tu socio técnico, acompañando el crecimiento de tu plataforma mucho después del primer lanzamiento.
+            </p>
+          </article>
+
+          <article class="why-card">
+            <div class="floating-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="16 18 22 12 16 6" />
+                <polyline points="8 6 2 12 8 18" />
+              </svg>
+            </div>
+            <div class="why-card-head">
+              <h3 data-i18n="why.c3.title">Visión End-to-End</h3>
+              <span class="arrow-circle" aria-hidden="true">→</span>
+            </div>
+            <p data-i18n="why.c3.desc">
+              Un solo interlocutor que domina tanto la base de datos y las APIs como los detalles visuales del frontend.
+            </p>
+          </article>
+
+          <article class="why-card">
+            <div class="floating-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              </svg>
+            </div>
+            <div class="why-card-head">
+              <h3 data-i18n="why.c4.title">Soporte Flexible</h3>
+              <span class="arrow-circle" aria-hidden="true">→</span>
+            </div>
+            <p data-i18n="why.c4.desc">
+              Modalidades adaptadas a tu etapa: por proyecto cerrado, bolsa de horas o dedicación mensual continua.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Case Studies / Portfolio -->
+    <section class="section" id="proyectos">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title" data-i18n="projects.title">Casos de Éxito</h2>
+          <p class="section-subtitle" data-i18n="projects.subtitle">
+            Algunos productos reales que diseñé, desarrollé y llevé a producción de principio a fin.
+          </p>
+        </div>
+
+        <div class="projects-grid">
+          <article class="project-card">
+            <div class="project-preview preview-cyan has-image">
+              <img src="assets/habitos-showcase.png" alt="Panel de administración de HabitOS" class="project-showcase-img" loading="lazy" />
+            </div>
+            <div class="project-body">
+              <div class="project-title-row">
+                <img src="assets/habitos-logo.svg" alt="HabitOS" class="project-mini-logo" />
+                <h3>HabitOS</h3>
+              </div>
+              <p data-i18n="projects.p4.summary">
+                Plataforma SaaS y PWA multi-tenant para gestión integral de gimnasios y centros de fitness (control de accesos, membresías, cobranza y dashboard).
+              </p>
+              <div class="project-actions">
+                <button type="button" class="btn btn-outline btn-sm open-case" data-case="habitos" data-i18n="projects.viewCase">Ver caso de estudio</button>
+                <a href="https://habit-os.com.mx/" target="_blank" rel="noopener noreferrer" class="btn-link" data-i18n="projects.visitSite">Visitar sitio ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-preview preview-indigo">
+              <div class="preview-window">
+                <div class="preview-bar"><span></span><span></span><span></span></div>
+                <div class="preview-body">
+                  <div class="preview-stat">+340%</div>
+                  <div class="preview-label" data-i18n="projects.p1.metric">Automatización de cobranza</div>
+                </div>
+              </div>
+            </div>
+            <div class="project-body">
+              <h3>FlowCollect SaaS</h3>
+              <p data-i18n="projects.p1.summary">
+                Plataforma SaaS con IA y webhooks de WhatsApp para automatizar recordatorios de pago y conciliación bancaria en tiempo real.
+              </p>
+              <button type="button" class="btn btn-outline btn-sm open-case" data-case="flowcollect" data-i18n="projects.viewCase">Ver caso de estudio</button>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-preview preview-emerald">
+              <div class="preview-window">
+                <div class="preview-bar"><span></span><span></span><span></span></div>
+                <div class="preview-body">
+                  <div class="preview-stat">70+</div>
+                  <div class="preview-label" data-i18n="projects.p2.metric">Sucursales conectadas</div>
+                </div>
+              </div>
+            </div>
+            <div class="project-body">
+              <h3>MultiStore ERP</h3>
+              <p data-i18n="projects.p2.summary">
+                Sistema centralizado de inventarios, pedidos y facturación multi-sucursal con sincronización offline y panel administrativo.
+              </p>
+              <button type="button" class="btn btn-outline btn-sm open-case" data-case="multistore" data-i18n="projects.viewCase">Ver caso de estudio</button>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-preview preview-violet">
+              <div class="preview-window">
+                <div class="preview-bar"><span></span><span></span><span></span></div>
+                <div class="preview-body">
+                  <div class="preview-stat">0.8s</div>
+                  <div class="preview-label" data-i18n="projects.p3.metric">Tiempo de carga global</div>
+                </div>
+              </div>
+            </div>
+            <div class="project-body">
+              <h3>Nexo Marketplace</h3>
+              <p data-i18n="projects.p3.summary">
+                Marketplace B2B con pagos divididos (Stripe Connect), búsqueda instantánea y portal para vendedores independientes.
+              </p>
+              <button type="button" class="btn btn-outline btn-sm open-case" data-case="nexo" data-i18n="projects.viewCase">Ver caso de estudio</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials (Split Interactive Tabs) -->
+    <section class="section" id="testimonios">
+      <div class="container">
+        <div class="section-header centered">
+          <h2 class="section-title" data-i18n="testimonials.title">Lo que dicen mis clientes</h2>
+        </div>
+
+        <div class="clients-strip" aria-label="Clientes">
+          <span class="clients-label" data-i18n="clients.label">Han confiado en mi trabajo:</span>
+          <div class="clients-logos">
+            <a href="https://habit-os.com.mx/" target="_blank" rel="noopener noreferrer" class="client-badge client-link">
+              <img src="assets/habitos-logo.svg" alt="HabitOS" class="client-logo-img" />
+              <span>HabitOS</span>
+            </a>
+            <a href="https://machine.habit-os.com.mx/dashboard" target="_blank" rel="noopener noreferrer" class="client-badge client-link">
+              <img src="assets/machine-logo.png" alt="Machine" class="client-logo-img" />
+              <span>Machine</span>
+            </a>
+            <a href="https://nucleo.habit-os.com.mx/dashboard" target="_blank" rel="noopener noreferrer" class="client-badge client-link">
+              <img src="assets/nucleo-logo.png" alt="Núcleo" class="client-logo-img client-logo-round" />
+              <span>Núcleo</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="testimonials-wrap">
+          <div class="testimonial-tabs" role="tablist" aria-label="Testimonios de clientes">
+            <button type="button" class="t-tab active" role="tab" aria-selected="true" data-index="0">
+              <div class="avatar avatar-img">
+                <img src="assets/machine-logo.png" alt="Machine" />
+              </div>
+              <div class="t-meta">
+                <strong>Machine</strong>
+                <span data-i18n="testimonials.machineRole">Equipo de Producto, Machine</span>
+              </div>
+            </button>
+            <button type="button" class="t-tab" role="tab" aria-selected="false" data-index="1">
+              <div class="avatar avatar-img avatar-light">
+                <img src="assets/nucleo-logo.png" alt="Núcleo" />
+              </div>
+              <div class="t-meta">
+                <strong>Núcleo</strong>
+                <span data-i18n="testimonials.nucleoRole">Dirección Técnica, Núcleo</span>
+              </div>
+            </button>
+            <button type="button" class="t-tab" role="tab" aria-selected="false" data-index="2">
+              <div class="avatar avatar-img">
+                <img src="assets/habitos-logo.svg" alt="HabitOS" />
+              </div>
+              <div class="t-meta">
+                <strong>HabitOS</strong>
+                <span data-i18n="testimonials.habitosRole">Plataforma SaaS Fitness</span>
+              </div>
+            </button>
+          </div>
+
+          <div class="testimonial-panel" role="tabpanel" id="testimonialPanel">
+            <h4 id="tHeadline">“Lanzamos nuestro MVP en dos semanas y cerramos los primeros 15 clientes.”</h4>
+            <div class="stars" aria-label="5 de 5 estrellas">★★★★★</div>
+            <p id="tBody">
+              Necesitábamos a alguien que entendiera tanto el negocio como la parte técnica sin tener que gestionar a tres personas distintas. Héctor diseñó la arquitectura, integró los pagos y dejó el producto listo para escalar.
+            </p>
+          </div>
+        </div>
+
+        <!-- Interactive Reviews & Ratings Board -->
+        <div class="reviews-board">
+          <div class="review-form-card">
+            <div class="rating-summary">
+              <div class="rating-score" id="avgRating">5.0</div>
+              <div>
+                <div class="stars" id="avgStars" aria-hidden="true">★★★★★</div>
+                <span class="rating-count" id="reviewCount">3 valoraciones verificadas</span>
+              </div>
+            </div>
+
+            <hr class="divider" />
+
+            <h3 data-i18n="reviews.formTitle">¿Ya trabajaste conmigo? Deja tu opinión</h3>
+            <form class="review-form" id="reviewForm">
+              <input type="text" name="website" id="revHoney" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0;height:0;width:0;" />
+              <div class="form-row">
+                <label data-i18n="reviews.ratingLabel">Tu valoración</label>
+                <div class="star-picker" id="starPicker" role="radiogroup" aria-label="Valoración de 1 a 5 estrellas">
+                  <button type="button" class="star-btn active" data-value="1" aria-label="1 estrella">★</button>
+                  <button type="button" class="star-btn active" data-value="2" aria-label="2 estrellas">★</button>
+                  <button type="button" class="star-btn active" data-value="3" aria-label="3 estrellas">★</button>
+                  <button type="button" class="star-btn active" data-value="4" aria-label="4 estrellas">★</button>
+                  <button type="button" class="star-btn active" data-value="5" aria-label="5 estrellas">★</button>
+                </div>
+              </div>
+              <div class="form-row-2">
+                <div class="form-row">
+                  <label for="revName" data-i18n="reviews.nameLabel">Nombre</label>
+                  <input type="text" id="revName" maxlength="80" required placeholder="Ej. Laura Gómez" data-i18n-placeholder="reviews.namePh" />
+                </div>
+                <div class="form-row">
+                  <label for="revRole" data-i18n="reviews.roleLabel">Empresa o rol</label>
+                  <input type="text" id="revRole" maxlength="80" placeholder="Ej. CTO en Startup" data-i18n-placeholder="reviews.rolePh" />
+                </div>
+              </div>
+              <div class="form-row">
+                <label for="revComment" data-i18n="reviews.commentLabel">Comentario</label>
+                <textarea id="revComment" rows="3" maxlength="500" required placeholder="¿Cómo fue tu experiencia con el desarrollo?" data-i18n-placeholder="reviews.commentPh"></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary btn-lg full-width" data-i18n="reviews.submit">Publicar valoración</button>
+              <p class="form-feedback" id="reviewFeedback" role="status" aria-live="polite"></p>
+            </form>
+          </div>
+
+          <div class="reviews-list-wrap">
+            <h3 class="reviews-list-title" data-i18n="reviews.listTitle">Opiniones recientes</h3>
+            <div class="reviews-list" id="reviewsList"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact / CTA Container -->
+    <section class="section" id="contacto">
+      <div class="container">
+        <div class="contact-card">
+          <div class="contact-info">
+            <span class="eyebrow" data-i18n="contact.eyebrow">HABLEMOS DE TU PROYECTO</span>
+            <h2 data-i18n="contact.title">¿Listo para empezar?</h2>
+            <p data-i18n="contact.subtitle">
+              Cuéntame brevemente qué necesitas construir o mejorar. Te respondo en menos de 24 horas con una propuesta técnica clara.
+            </p>
+
+            <div class="contact-direct">
+              <a href="mailto:healfeco@gmail.com" class="contact-link">
+                <span>✉</span> healfeco@gmail.com
+              </a>
+              <button type="button" class="btn-copy" id="copyEmailBtn" data-email="healfeco@gmail.com" data-i18n="contact.copy">
+                Copiar email
+              </button>
+            </div>
+          </div>
+
+          <form class="contact-form" id="contactForm" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+            <input type="hidden" name="form-name" value="contact" />
+            <input type="text" name="bot-field" id="contactHoney" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0;height:0;width:0;" />
+            <div class="form-row">
+              <label for="name" data-i18n="contact.form.name">Nombre</label>
+              <input type="text" id="name" name="name" maxlength="80" placeholder="Tu nombre" data-i18n-placeholder="contact.form.namePh" required />
+            </div>
+            <div class="form-row">
+              <label for="email" data-i18n="contact.form.email">Email</label>
+              <input type="email" id="email" name="email" maxlength="120" placeholder="tu@empresa.com" data-i18n-placeholder="contact.form.emailPh" required />
+            </div>
+            <div class="form-row">
+              <label for="message" data-i18n="contact.form.message">¿Qué vamos a construir?</label>
+              <textarea id="message" name="message" rows="4" maxlength="1000" placeholder="Cuéntame sobre tu idea, plazos o stack actual..." data-i18n-placeholder="contact.form.messagePh" required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary btn-lg full-width" data-i18n="contact.form.submit">Enviar mensaje</button>
+            <p class="form-feedback" id="formFeedback" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Process / Why Choose Me 4-Column Divider Band -->
+    <section class="section bg-secondary">
+      <div class="container">
+        <div class="section-header centered">
+          <h2 class="section-title" data-i18n="process.title">Cómo trabajamos juntos</h2>
+          <p class="section-subtitle" data-i18n="process.subtitle">
+            Un proceso transparente de principio a fin para minimizar riesgos y acelerar tu salida al mercado.
+          </p>
+        </div>
+        <hr class="divider" />
+
+        <div class="process-grid">
+          <div class="process-col">
+            <div class="process-badge">01</div>
+            <h3 data-i18n="process.p1.title">Prototipo en 24-48h</h3>
+            <p data-i18n="process.p1.desc">Definimos alcance, arquitectura y un primer flujo visual para alinear expectativas desde el día uno.</p>
+          </div>
+          <div class="process-col">
+            <div class="process-badge">02</div>
+            <h3 data-i18n="process.p2.title">MVP en 2 semanas</h3>
+            <p data-i18n="process.p2.desc">Iteraciones rápidas con demos semanales en entorno de staging para que pruebes cada avance.</p>
+          </div>
+          <div class="process-col">
+            <div class="process-badge">03</div>
+            <h3 data-i18n="process.p3.title">QA &amp; Despliegue</h3>
+            <p data-i18n="process.p3.desc">Pruebas automatizadas, optimización de rendimiento y configuración de CI/CD en producción.</p>
+          </div>
+          <div class="process-col">
+            <div class="process-badge">04</div>
+            <h3 data-i18n="process.p4.title">Soporte y Escala</h3>
+            <p data-i18n="process.p4.desc">Monitoreo continuo, nuevas funcionalidades y acompañamiento técnico conforme crece tu negocio.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="#top" class="brand">
+          <span class="brand-text">Héctor<span>.dev</span></span>
+        </a>
+        <p data-i18n="footer.bio">
+          Full Stack Developer enfocado en crear productos digitales rápidos, mantenibles y orientados a resultados.
+        </p>
+        <a href="mailto:healfeco@gmail.com" class="footer-email">healfeco@gmail.com</a>
+      </div>
+
+      <div class="footer-col">
+        <h4 data-i18n="footer.nav">Navegación</h4>
+        <a href="#servicios" data-i18n="nav.services">Servicios</a>
+        <a href="#ventajas" data-i18n="nav.why">¿Por qué elegirme?</a>
+        <a href="#proyectos" data-i18n="nav.projects">Proyectos</a>
+        <a href="#testimonios" data-i18n="nav.testimonials">Testimonios</a>
+        <a href="#contacto" data-i18n="nav.cta">Hablemos</a>
+      </div>
+
+      <div class="footer-col">
+        <h4 data-i18n="footer.connect">Conecta</h4>
+        <a href="https://github.com/Healfeco1" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/hector-alionzo-felix-covarrubias/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      </div>
+
+      <div class="footer-emblem" aria-hidden="true">
+        <svg width="72" height="72" viewBox="0 0 72 72" fill="none">
+          <rect width="72" height="72" rx="18" fill="rgba(99, 102, 241, 0.12)" stroke="rgba(99, 102, 241, 0.35)" />
+          <path d="M24 27L15 36L24 45M48 27L57 36L48 45M40 22L32 50" stroke="#6366f1" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© <span id="year">2026</span> Héctor Félix. <span data-i18n="footer.rights">Todos los derechos reservados.</span></span>
+    </div>
+  </footer>
+
+  <!-- Case Study Modal -->
+  <div class="modal-backdrop" id="caseModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-dialog">
+      <button type="button" class="modal-close" id="modalClose" aria-label="Cerrar modal">✕</button>
+      <span class="eyebrow" id="modalTag">CASE STUDY</span>
+      <h3 id="modalTitle">Título del proyecto</h3>
+      <p class="modal-desc" id="modalDesc"></p>
+      <div class="modal-details">
+        <div>
+          <h4 data-i18n="modal.challenge">El reto</h4>
+          <p id="modalChallenge"></p>
+        </div>
+        <div>
+          <h4 data-i18n="modal.solution">La solución</h4>
+          <p id="modalSolution"></p>
+        </div>
+      </div>
+      <div class="tech-pills" id="modalStack"></div>
+    </div>
+  </div>
+
+  <!-- Back to top -->
+  <a href="#top" class="back-to-top" id="backToTop" aria-label="Volver arriba">↑</a>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
