@@ -56,8 +56,8 @@ const translations = {
     'projects.visitSite': 'Visitar sitio ↗',
     'clients.label': 'Han confiado en mi trabajo:',
     'testimonials.title': 'Lo que dicen mis clientes',
-    'testimonials.machineRole': 'Equipo de Producto, Machine',
-    'testimonials.nucleoRole': 'Dirección Técnica, Núcleo',
+    'testimonials.machineRole': 'Centro de Entrenamiento · SaaS Fitness',
+    'testimonials.nucleoRole': 'Centro de Entrenamiento · SaaS Fitness',
     'testimonials.habitosRole': 'Plataforma SaaS Fitness',
     'reviews.formTitle': '¿Ya trabajaste conmigo? Deja tu opinión',
     'reviews.ratingLabel': 'Tu valoración',
@@ -157,8 +157,8 @@ const translations = {
     'projects.visitSite': 'Visit site ↗',
     'clients.label': 'Trusted by:',
     'testimonials.title': 'What clients say',
-    'testimonials.machineRole': 'Product Team, Machine',
-    'testimonials.nucleoRole': 'Engineering Lead, Núcleo',
+    'testimonials.machineRole': 'Training Center · Fitness SaaS',
+    'testimonials.nucleoRole': 'Training Center · Fitness SaaS',
     'testimonials.habitosRole': 'Fitness SaaS Platform',
     'reviews.formTitle': 'Worked with me? Leave a review',
     'reviews.ratingLabel': 'Your rating',
@@ -206,30 +206,30 @@ const translations = {
 const testimonialsData = {
   es: [
     {
-      headline: '“Lanzamos nuestro MVP en dos semanas y cerramos los primeros 15 clientes.”',
-      body: 'Necesitábamos a alguien que entendiera tanto el negocio como la parte técnica sin tener que gestionar a tres personas distintas. Héctor diseñó la arquitectura, integró los pagos y dejó el producto listo para escalar.',
+      headline: '“Controlamos accesos, membresías y pagos del centro de entrenamiento desde un solo panel.”',
+      body: 'Antes llevábamos el control de atletas y mensualidades en hojas de cálculo. Con la plataforma SaaS Fitness diseñada por Héctor, automatizamos el check-in, los vencimientos y la cobranza diaria en Machine.',
     },
     {
-      headline: '“Pasamos de hojas de cálculo a operar 70 sucursales en tiempo real.”',
-      body: 'La migración fue impecable. El sistema nuevo redujo los errores de inventario en un 90% y el equipo de tienda lo adoptó en cuestión de días gracias a lo intuitiva que es la interfaz.',
+      headline: '“La gestión diaria del box ahora es rápida, ordenada y sin errores de cobro.”',
+      body: 'Nuestros coaches y administración operan Núcleo en tiempo real desde cualquier dispositivo. El sistema se adaptó a nuestra imagen y nos permitió escalar sin fricciones.',
     },
     {
-      headline: '“Código limpio, entregas puntuales y una comunicación excelente.”',
-      body: 'Hemos trabajado con agencias antes, pero tener trato directo con quien escribe el código marcó la diferencia. Cualquier ajuste se resolvía en horas, no en semanas.',
+      headline: '“Una plataforma SaaS Fitness rápida, intuitiva y lista para operar múltiples centros.”',
+      body: 'HabitOS centraliza el control de asistencia, renovaciones, métricas de retención y portales personalizados por gimnasio con una experiencia tipo app móvil.',
     },
   ],
   en: [
     {
-      headline: '“We launched our MVP in two weeks and signed our first 15 customers.”',
-      body: 'We needed someone who understood both the business and the tech without managing three different people. Héctor designed the architecture, integrated billing, and shipped a scalable product.',
+      headline: '“We manage access, memberships, and payments for our training center from one dashboard.”',
+      body: 'We used to track athletes and monthly renewals in spreadsheets. With the Fitness SaaS platform engineered by Héctor, we automated check-ins, expirations, and daily billing at Machine.',
     },
     {
-      headline: '“We went from spreadsheets to operating 70 branches in real time.”',
-      body: 'The migration was seamless. The new system cut inventory errors by 90% and store staff adopted it within days thanks to the intuitive UI.',
+      headline: '“Daily gym management is now fast, organized, and free of billing errors.”',
+      body: 'Our coaches and staff operate Núcleo in real time from any device. The system matched our branding and let us scale operations smoothly.',
     },
     {
-      headline: '“Clean code, on-time deliveries, and outstanding communication.”',
-      body: 'We had worked with agencies before, but talking directly with the engineer writing the code made all the difference. Changes took hours, not weeks.',
+      headline: '“A fast, intuitive Fitness SaaS platform built to run multiple training centers.”',
+      body: 'HabitOS centralizes attendance tracking, renewals, retention metrics, and custom-branded portals for each gym with a mobile-app feel.',
     },
   ],
 };
@@ -521,22 +521,30 @@ contactForm.addEventListener('submit', async (e) => {
 
   try {
     const isNetlify = window.location.hostname.endsWith('netlify.app') || window.location.hostname.includes('habit-os.com.mx');
+    let sent = false;
 
     if (isNetlify) {
-      const formData = new URLSearchParams({
-        'form-name': 'contact',
-        name,
-        email,
-        message,
-      });
-      const res = await fetch('/', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: formData.toString(),
-        signal: controller.signal,
-      });
-      if (!res.ok) throw new Error('Netlify form failed');
-    } else {
+      try {
+        const netlifyData = new URLSearchParams({
+          'form-name': 'contact',
+          'bot-field': '',
+          name,
+          email,
+          message,
+        });
+        const res = await fetch('/', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: netlifyData.toString(),
+          signal: controller.signal,
+        });
+        if (res.ok) sent = true;
+      } catch {
+        // Fallback to FormSubmit if Netlify Forms detection is disabled
+      }
+    }
+
+    if (!sent) {
       const formData = new FormData();
       formData.append('name', name);
       formData.append('email', email);
