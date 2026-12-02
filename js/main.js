@@ -69,10 +69,13 @@ const translations = {
     'reviews.commentPh': '¿Cómo fue tu experiencia con el desarrollo?',
     'reviews.submit': 'Publicar valoración',
     'reviews.listTitle': 'Opiniones recientes',
-    'contact.eyebrow': 'HABLEMOS DE TU PROYECTO',
+    'contact.eyebrow': 'AGENDA UNA LLAMADA',
     'contact.title': '¿Listo para empezar?',
-    'contact.subtitle': 'Cuéntame brevemente qué necesitas construir o mejorar. Te respondo en menos de 24 horas con una propuesta técnica clara.',
+    'contact.subtitle': 'Reserva una videollamada gratuita de 30 minutos para revisar tu idea, arquitectura y tiempos de entrega.',
     'contact.copy': 'Copiar email',
+    'contact.openTab': 'Abrir calendario en nueva pestaña ↗',
+    'contact.tabCalendar': 'Agendar llamada',
+    'contact.tabForm': 'Enviar mensaje',
     'contact.form.name': 'Nombre',
     'contact.form.namePh': 'Tu nombre',
     'contact.form.email': 'Email',
@@ -170,10 +173,13 @@ const translations = {
     'reviews.commentPh': 'How was your experience working together?',
     'reviews.submit': 'Post review',
     'reviews.listTitle': 'Recent reviews',
-    'contact.eyebrow': "LET'S TALK ABOUT YOUR PROJECT",
+    'contact.eyebrow': 'BOOK A DISCOVERY CALL',
     'contact.title': 'Ready to get started?',
-    'contact.subtitle': "Tell me briefly what you need to build or improve. I'll reply within 24 hours with a clear technical proposal.",
+    'contact.subtitle': 'Schedule a free 30-minute video call to review your idea, architecture, and delivery timeline.',
     'contact.copy': 'Copy email',
+    'contact.openTab': 'Open calendar in new tab ↗',
+    'contact.tabCalendar': 'Book a call',
+    'contact.tabForm': 'Send message',
     'contact.form.name': 'Name',
     'contact.form.namePh': 'Your name',
     'contact.form.email': 'Email',
@@ -479,11 +485,33 @@ const COOLDOWN_MS = 30000;
 let lastContactSubmit = 0;
 let lastReviewSubmit = 0;
 
+// Contact tabs (Calendar / Form)
+const contactTabBtns = document.querySelectorAll('[data-contact-tab]');
+const contactTabCalendar = document.getElementById('contactTabCalendar');
+const contactTabForm = document.getElementById('contactTabForm');
+
+contactTabBtns.forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const target = btn.dataset.contactTab;
+    contactTabBtns.forEach((b) => {
+      const isSelected = b.dataset.contactTab === target;
+      b.classList.toggle('active', isSelected);
+      b.setAttribute('aria-selected', String(isSelected));
+    });
+    const showCal = target === 'calendar';
+    contactTabCalendar.classList.toggle('active', showCal);
+    contactTabCalendar.hidden = !showCal;
+    contactTabForm.classList.toggle('active', !showCal);
+    contactTabForm.hidden = showCal;
+  });
+});
+
+// Contact form (Netlify Forms + FormSubmit fallback + security checks)
 const contactForm = document.getElementById('contactForm');
 const formFeedback = document.getElementById('formFeedback');
-const contactSubmitBtn = contactForm.querySelector('button[type="submit"]');
+const contactSubmitBtn = contactForm?.querySelector('button[type="submit"]');
 
-contactForm.addEventListener('submit', async (e) => {
+contactForm?.addEventListener('submit', async (e) => {
   e.preventDefault();
   if (document.getElementById('contactHoney')?.value) return;
 
@@ -540,7 +568,7 @@ contactForm.addEventListener('submit', async (e) => {
         });
         if (res.ok) sent = true;
       } catch {
-        // Fallback to FormSubmit if Netlify Forms detection is disabled
+        // Fallback to FormSubmit
       }
     }
 
@@ -571,7 +599,7 @@ contactForm.addEventListener('submit', async (e) => {
     formFeedback.style.color = '#fbbf24';
     formFeedback.textContent =
       currentLang === 'es'
-        ? 'No se pudo enviar desde este navegador (posible bloqueador o prueba local). Abriendo tu cliente de correo o escribe a healfeco@gmail.com.'
+        ? 'No se pudo enviar desde este navegador. Abriendo tu cliente de correo o escribe a healfeco@gmail.com.'
         : 'Could not send from this browser. Opening your mail client or email healfeco@gmail.com.';
     const mailtoUrl = `mailto:healfeco@gmail.com?subject=${encodeURIComponent(`Proyecto — ${name}`)}&body=${encodeURIComponent(`Nombre: ${name}\nEmail: ${email}\n\n${message}`)}`;
     window.location.href = mailtoUrl;
