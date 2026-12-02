@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://formsubmit.co https://*.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self' https://formsubmit.co;" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://formsubmit.co https://*.supabase.co; frame-src https://calendly.com; object-src 'none'; base-uri 'self'; form-action 'self' https://formsubmit.co;" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>Héctor Félix — Full Stack Developer</title>
   <meta name="description" content="Servicios de desarrollo Full Stack a medida: aplicaciones web, APIs escalables, arquitectura cloud y diseño de producto." />
@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/styles.css?v=3" />
 </head>
 <body id="top">
   <!-- Navbar -->
@@ -597,15 +597,15 @@ const { data } = await api.list({
       </div>
     </section>
 
-    <!-- Contact / CTA Container -->
+    <!-- Contact / Booking CTA Container -->
     <section class="section" id="contacto">
       <div class="container">
-        <div class="contact-card">
+        <div class="contact-card contact-card-calendar">
           <div class="contact-info">
-            <span class="eyebrow" data-i18n="contact.eyebrow">HABLEMOS DE TU PROYECTO</span>
+            <span class="eyebrow" data-i18n="contact.eyebrow">AGENDA UNA LLAMADA</span>
             <h2 data-i18n="contact.title">¿Listo para empezar?</h2>
             <p data-i18n="contact.subtitle">
-              Cuéntame brevemente qué necesitas construir o mejorar. Te respondo en menos de 24 horas con una propuesta técnica clara.
+              Reserva una videollamada gratuita de 30 minutos para revisar tu idea, arquitectura y tiempos de entrega.
             </p>
 
             <div class="contact-direct">
@@ -616,26 +616,53 @@ const { data } = await api.list({
                 Copiar email
               </button>
             </div>
+
+            <a href="https://calendly.com/healfeco-/30min" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm calendly-fallback-link" data-i18n="contact.openTab">
+              Abrir calendario en nueva pestaña ↗
+            </a>
           </div>
 
-          <form class="contact-form" id="contactForm" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field">
-            <input type="hidden" name="form-name" value="contact" />
-            <input type="text" name="bot-field" id="contactHoney" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0;height:0;width:0;" />
-            <div class="form-row">
-              <label for="name" data-i18n="contact.form.name">Nombre</label>
-              <input type="text" id="name" name="name" maxlength="80" placeholder="Tu nombre" data-i18n-placeholder="contact.form.namePh" required />
+          <div class="contact-tabs-shell">
+            <div class="contact-tabs-nav" role="tablist" aria-label="Opciones de contacto">
+              <button type="button" class="contact-tab-btn active" role="tab" aria-selected="true" data-contact-tab="calendar" data-i18n="contact.tabCalendar">
+                Agendar llamada
+              </button>
+              <button type="button" class="contact-tab-btn" role="tab" aria-selected="false" data-contact-tab="form" data-i18n="contact.tabForm">
+                Enviar mensaje
+              </button>
             </div>
-            <div class="form-row">
-              <label for="email" data-i18n="contact.form.email">Email</label>
-              <input type="email" id="email" name="email" maxlength="120" placeholder="tu@empresa.com" data-i18n-placeholder="contact.form.emailPh" required />
+
+            <div class="contact-tab-panel active" id="contactTabCalendar" role="tabpanel">
+              <div class="calendly-frame-wrap">
+                <iframe
+                  src="https://calendly.com/healfeco-/30min?hide_gdpr_banner=1&background_color=151822&text_color=ffffff&primary_color=6366f1"
+                  title="Agendar llamada con Héctor Félix"
+                  loading="lazy"
+                ></iframe>
+              </div>
             </div>
-            <div class="form-row">
-              <label for="message" data-i18n="contact.form.message">¿Qué vamos a construir?</label>
-              <textarea id="message" name="message" rows="4" maxlength="1000" placeholder="Cuéntame sobre tu idea, plazos o stack actual..." data-i18n-placeholder="contact.form.messagePh" required></textarea>
+
+            <div class="contact-tab-panel" id="contactTabForm" role="tabpanel" hidden>
+              <form class="contact-form" id="contactForm" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+                <input type="hidden" name="form-name" value="contact" />
+                <input type="text" name="bot-field" id="contactHoney" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0;height:0;width:0;" />
+                <div class="form-row">
+                  <label for="name" data-i18n="contact.form.name">Nombre</label>
+                  <input type="text" id="name" name="name" maxlength="80" placeholder="Tu nombre" data-i18n-placeholder="contact.form.namePh" required />
+                </div>
+                <div class="form-row">
+                  <label for="email" data-i18n="contact.form.email">Email</label>
+                  <input type="email" id="email" name="email" maxlength="120" placeholder="tu@empresa.com" data-i18n-placeholder="contact.form.emailPh" required />
+                </div>
+                <div class="form-row">
+                  <label for="message" data-i18n="contact.form.message">¿Qué vamos a construir?</label>
+                  <textarea id="message" name="message" rows="4" maxlength="1000" placeholder="Cuéntame sobre tu idea, plazos o stack actual..." data-i18n-placeholder="contact.form.messagePh" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary btn-lg full-width" data-i18n="contact.form.submit">Enviar mensaje</button>
+                <p class="form-feedback" id="formFeedback" role="status" aria-live="polite"></p>
+              </form>
             </div>
-            <button type="submit" class="btn btn-primary btn-lg full-width" data-i18n="contact.form.submit">Enviar mensaje</button>
-            <p class="form-feedback" id="formFeedback" role="status" aria-live="polite"></p>
-          </form>
+          </div>
         </div>
       </div>
     </section>
@@ -741,6 +768,6 @@ const { data } = await api.list({
   <!-- Back to top -->
   <a href="#top" class="back-to-top" id="backToTop" aria-label="Volver arriba">↑</a>
 
-  <script src="js/main.js"></script>
+  <script src="js/main.js?v=3"></script>
 </body>
 </html>
