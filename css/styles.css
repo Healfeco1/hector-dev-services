@@ -1332,6 +1332,79 @@ ul {
   align-items: center;
 }
 
+.contact-card-calendar {
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: 36px;
+}
+
+.calendly-fallback-link {
+  margin-top: 22px;
+}
+
+.contact-tabs-shell {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.contact-tabs-nav {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  padding: 5px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+}
+
+.contact-tab-btn {
+  border: 0;
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  font-weight: 700;
+  padding: 10px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color var(--transition), color var(--transition), box-shadow var(--transition);
+}
+
+.contact-tab-btn:hover {
+  color: #fff;
+}
+
+.contact-tab-btn.active {
+  background: var(--accent);
+  color: #fff;
+  box-shadow: 0 6px 18px -4px var(--accent-glow);
+}
+
+.contact-tab-panel {
+  display: none;
+}
+
+.contact-tab-panel.active {
+  display: block;
+}
+
+.calendly-frame-wrap {
+  width: 100%;
+  height: 660px;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  background: #151822;
+}
+
+.calendly-frame-wrap iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
 .contact-info h2 {
   font-size: clamp(1.85rem, 3.5vw, 2.5rem);
   font-weight: 800;
@@ -1659,6 +1732,9 @@ ul {
   }
   .contact-card {
     padding: 28px 22px;
+  }
+  .calendly-frame-wrap {
+    height: 580px;
   }
   .footer-emblem {
     display: none;
